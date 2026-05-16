@@ -14,7 +14,7 @@ public class EmailService {
 
     // Use configured mail username as From address
     @Value("${spring.mail.username}")
-    private String mailFrom;
+    private String mailFrom; // TODO: Add string validation method
 
     public EmailService(JavaMailSender mailSender) {
         this.mailSender = mailSender;

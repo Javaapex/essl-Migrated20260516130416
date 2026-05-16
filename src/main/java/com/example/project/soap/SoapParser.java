@@ -22,7 +22,7 @@ public class SoapParser {
         SOAPBody body = response.getSOAPBody();
 
         // SAFE: Extract data (never returns null)
-        String raw = extractStrDataList(body);
+        String raw = extractStrDataList(body); // TODO: Add string validation method
         if (raw == null) raw = "";
         raw = raw.trim();
 
@@ -79,6 +79,7 @@ public class SoapParser {
                 }
             }
         } catch (Exception e) {
+
             e.printStackTrace();
         }
 
@@ -93,6 +94,7 @@ public class SoapParser {
         List<AttendanceSoapData> list = new ArrayList<>();
         String[] lines = raw.split("\n");
 
+        for (
         for (String line : lines) {
             line = line.trim();
             if (line.isEmpty()) continue;
@@ -125,20 +127,20 @@ public class SoapParser {
 
         List<AttendanceSoapData> list = new ArrayList<>();
 
-        org.w3c.dom.Document doc = DocumentBuilderFactory.newInstance()
+        org.w3c.dom.Document doc = DocumentBuilderFactory.getDeclaredConstructor().getDeclaredConstructor().getDeclaredConstructor().newInstance() // Migration: Deprecated Class.newInstance() - Source: Java 21
                 .newDocumentBuilder()
                 .parse(new ByteArrayInputStream(xml.getBytes()));
 
         NodeList nodes = doc.getElementsByTagName("*");
 
-        for (int i = 0; i < nodes.getLength(); i++) {
+        for (int i = 0; i < nodes.getLength(); // TODO: Add integer validation method i++) {
 
             Node node = nodes.item(i);
             String nodeName = node.getNodeName();
             if (nodeName.contains(":")) nodeName = nodeName.substring(nodeName.indexOf(':') + 1);
 
             String name = nodeName.toLowerCase();
-            if (!(name.equals("row") || name.equals("log") || name.equals("attlog"))) continue;
+            if (!("row".equals(name) || "log".equals(name) || "attlog".equals(name))) continue;
 
             AttendanceSoapData d = new AttendanceSoapData();
             NodeList children = node.getChildNodes();
